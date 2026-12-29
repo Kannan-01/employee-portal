@@ -1,27 +1,83 @@
-# EmployeePortal
+# Employee Portal
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.1.7.
+An Angular web application for managing employee records. After logging in, an admin can view a dashboard with charts, list, add, edit, and search employees, and update the admin profile. It consumes a separate Node.js backend API (`employee-server`).
 
-## Development server
+## Features
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Admin login with route protection (auth guard) for the dashboard and users module
+- Dashboard home page with a chart view (Highcharts)
+- Employee management (lazy-loaded users module):
+  - List employees with pagination
+  - Add a new employee
+  - Edit an existing employee
+  - Search/filter employees
+- Update admin profile
+- Toast notifications for user feedback
+- PDF export support (jsPDF + AutoTable)
 
-## Code scaffolding
+## Tech Stack
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+- **Framework:** Angular 16 (TypeScript)
+- **UI:** Angular Material, ngx-toastr, ngx-pagination
+- **Charts:** Highcharts (highcharts-angular)
+- **PDF:** jsPDF, jsPDF-AutoTable
+- **Reactive programming:** RxJS
 
-## Build
+## Project Structure
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```
+employee-portal/
+└── src/
+    └── app/
+        ├── Modules/
+        │   └── users/          # Lazy-loaded users module
+        │       ├── users-list/ # Employee list
+        │       ├── add-user/   # Add employee
+        │       ├── edit-user/  # Edit employee
+        │       ├── search.pipe.ts
+        │       └── user-api.service.ts
+        ├── chart/              # Dashboard chart component
+        ├── guards/             # Auth guard
+        ├── header/             # Header component
+        ├── home/               # Dashboard home
+        ├── login/              # Login page
+        ├── services/           # Admin API, auth, toaster services
+        ├── update-admin/       # Update admin profile
+        ├── app-routing.module.ts
+        └── app.module.ts
+```
 
-## Running unit tests
+## Getting Started
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Prerequisites
 
-## Running end-to-end tests
+- Node.js and npm installed
+- Angular CLI 16 (`npm install -g @angular/cli@16`)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### Installation
 
-## Further help
+```bash
+git clone https://github.com/Kannan-01/employee-portal.git
+cd employee-portal
+npm install
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### Run
+
+```bash
+npm start
+```
+
+The app runs at `http://localhost:4200`. The login page is the default route; after login, the dashboard is at `/dashboard` and employee management at `/users`.
+
+> Note: The app expects the companion backend API to be running/reachable; the API base URL is configured in the services under `src/app/services/`.
+
+### Build
+
+```bash
+npm run build
+```
+
+## Author
+
+**Kannan** — [github.com/Kannan-01](https://github.com/Kannan-01)
